@@ -1,0 +1,649 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b1226"><title>Pronostici e Sistemi</title><style>
+:root{--bg:#0b1226;--card:#141d38;--tx:#eef2ff;--mu:#9aa6c7;--ac:#22e07a;--bd:#2b3a66;--c1:#38bdf8;--cx:#fbbf24;--c2:#f472b6}
+.P *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;color:var(--tx);font:15px 'Segoe UI',system-ui,sans-serif;background:var(--bg)}
+.P button,.P select,.P input{background:#1b2750;color:var(--tx);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;font-size:16px;min-height:46px;font-family:inherit}
+.P button{cursor:pointer;font-weight:700}
+.P button.go{background:linear-gradient(135deg,#22e07a,#06b6d4);color:#04210f;border:0}
+.P button.go2{background:linear-gradient(135deg,#a78bfa,#f472b6);color:#1b0b2e;border:0}
+.P button.x{min-height:40px;min-width:40px;padding:4px 10px;color:#fb7185}
+.P .row{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.P .row>*{flex:1;min-width:150px}
+.P .mu{color:var(--mu);font-size:12.5px}
+.P .err{color:#fb7185;font-weight:600}
+.P .mh{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;margin-bottom:10px}
+.P .g{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.P .bx{border-radius:11px;padding:8px 4px;text-align:center;display:flex;flex-direction:column;gap:2px;border:1px solid transparent}
+.P .bx b{font-size:12px;color:var(--mu)}
+.P .bx span{font-size:18px;font-weight:800}
+.P .bx i{font-style:normal;font-size:12px;color:var(--mu)}
+.P .bx.k0{background:linear-gradient(160deg,rgba(56,189,248,.28),rgba(56,189,248,.08));border-color:rgba(56,189,248,.4)}
+.P .bx.k0 b,.P .bx.k0 span{color:var(--c1)}
+.P .bx.k1{background:linear-gradient(160deg,rgba(251,191,36,.28),rgba(251,191,36,.08));border-color:rgba(251,191,36,.4)}
+.P .bx.k1 b,.P .bx.k1 span{color:var(--cx)}
+.P .bx.k2{background:linear-gradient(160deg,rgba(244,114,182,.28),rgba(244,114,182,.08));border-color:rgba(244,114,182,.4)}
+.P .bx.k2 b,.P .bx.k2 span{color:var(--c2)}
+.P .bx.dc{background:rgba(167,139,250,.14);border-color:rgba(167,139,250,.3)}
+.P .bx.dc span{color:#c4b5fd;font-size:16px}
+.P .bx.top{box-shadow:0 0 0 2px var(--ac),0 0 18px rgba(34,224,122,.45)}
+.P .bx.off{opacity:.4}
+.P .bx i.good{color:var(--ac);font-weight:800}
+.P .m.star{border:2px solid var(--ac);background:rgba(34,224,122,.14);box-shadow:0 0 26px rgba(34,224,122,.4)}
+.P .m button.add{flex:0 0 auto;font-size:14px}
+.P .m button.add:disabled{color:var(--ac);border-color:var(--ac);cursor:default}
+.P h2{font-size:18px;margin:4px 0}
+.P nav{display:flex;gap:8px}
+.P nav button{flex:1;background:rgba(255,255,255,.07)}
+.P nav button.on{background:linear-gradient(135deg,#22e07a,#06b6d4);color:#04210f;border:0}
+.P .brand{font-size:20px;font-weight:800}
+.P .tag{font-size:12px;color:var(--mu)}
+.P .logo{display:flex;align-items:center;gap:10px}
+.P .ball{font-size:30px}
+body{background:radial-gradient(ellipse at 10% 0,#14532d 0,transparent 45%),radial-gradient(ellipse at 95% 10%,#4c1d95 0,transparent 45%),radial-gradient(ellipse at 50% 100%,#0c4a6e 0,transparent 50%),#080d1c;background-attachment:fixed;padding:0 32px 50px;font-size:16px}
+.P.wrap{max-width:1280px;margin:0 auto}
+.P header.top{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px 0 18px}
+.P header.top nav{width:420px}
+.P .brand{font-size:32px;letter-spacing:-.5px;background:linear-gradient(90deg,#22e07a,#38bdf8 55%,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.P .tag{font-size:14px}
+.P .ball{font-size:46px}
+.P .card,.P .m{background:rgba(255,255,255,.06);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:20px;margin:0 0 20px}
+.P .card.cnt{border-left:5px solid var(--ac)}
+.P .row>*{min-width:200px}
+.P #flt{flex:1}
+.P #sp{flex:2}
+.P .list{display:grid;grid-template-columns:1fr;gap:12px}
+.P .list>.mu,.P .list>.err,.P .list>.card{grid-column:1/-1;margin:0}
+.P .m{margin:0;padding:12px 16px;display:flex;align-items:center;gap:18px;transition:transform .15s,border-color .15s}
+.P .m .mh{margin:0;flex:0 0 300px;align-items:center}
+.P .m .g{flex:1;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.P .m:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.35)}
+.P .tm{font-size:17px}
+.P .bx span{font-size:20px}
+.P .bx{padding:8px 4px}
+.P .m.star:hover{border-color:var(--ac)}
+.P button:hover{filter:brightness(1.12)}
+.P .exr button{max-width:200px}
+@media(max-width:900px){.P header.top{flex-direction:column;align-items:stretch}
+.P header.top nav{width:auto}
+body{padding:0 14px 30px}
+.P .m{flex-direction:column;align-items:stretch}
+.P .m .mh{flex:none}
+.P .m .g{grid-template-columns:repeat(3,1fr)}
+}
+#vS{--bg:#07100c;--p:#0f1b15;--p2:#152720;--ln:#21392d;--tx:#edf5f0;--mu:#8ca699;--em:#10b981;--em2:#059669;--go:#f5c542;--rd:#f0524f;color-scheme:dark}
+#vS *{box-sizing:border-box}
+#vS{margin:0;background:radial-gradient(1100px 500px at 75% -10%,#0d2d1f,transparent),var(--bg);color:var(--tx);font:14px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+#vS header{display:flex;align-items:center;gap:14px;padding:16px 24px;border-bottom:1px solid var(--ln);background:#0a1511cc;position:sticky;top:0;z-index:5;backdrop-filter:blur(8px)}
+#vS .logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--em),var(--go));display:grid;place-items:center;font-size:22px}
+#vS h1{margin:0;font-size:20px;font-weight:800;letter-spacing:.3px}
+#vS h1 span{color:var(--go);font-size:12px;border:1px solid var(--go);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:middle}
+#vS header p{margin:0;color:var(--mu);font-size:12px}
+#vS .wrap{display:grid;grid-template-columns:330px 1fr;gap:20px;padding:20px 24px;max-width:1500px;margin:auto}
+#vS aside,#vS main{display:flex;flex-direction:column;gap:16px;min-width:0}
+#vS section,#vS .box{background:var(--p);border:1px solid var(--ln);border-radius:14px;padding:16px}
+#vS h3{margin:0 0 10px;font-size:12px;text-transform:uppercase;letter-spacing:1.2px;color:var(--go)}
+#vS label{display:block;color:var(--mu);font-size:12px;margin:8px 0 0}
+#vS label.chk{display:flex;gap:8px;align-items:center;color:var(--tx);font-size:13px;cursor:pointer}
+#vS input,#vS select{width:100%;background:var(--p2);color:var(--tx);border:1px solid var(--ln);border-radius:8px;padding:8px 10px;font:inherit;margin-top:4px;transition:border-color .15s,box-shadow .15s}
+#vS input[type=checkbox]{width:auto;margin:0;accent-color:var(--em)}
+#vS input:focus,#vS select:focus,#vS button:focus-visible{outline:none;border-color:var(--em);box-shadow:0 0 0 3px #10b98133}
+#vS button{font:inherit;font-weight:600;border:0;border-radius:10px;padding:10px 16px;cursor:pointer;color:#04120b;background:var(--em);transition:transform .12s,filter .15s,background .15s}
+#vS button:hover{filter:brightness(1.1);transform:translateY(-1px)}
+#vS button.gold{background:var(--go)}
+#vS button.ghost{background:var(--p2);color:var(--tx);border:1px solid var(--ln);text-align:left}
+#vS button.ghost:hover{border-color:var(--em)}
+#vS .col{display:flex;flex-direction:column;gap:8px}
+#vS .row{display:flex;gap:8px}
+#vS .row>*{flex:1}
+#vS .note{color:var(--mu);font-size:12px;margin:10px 0 0}
+#vS .bar{display:flex;flex-wrap:wrap;gap:10px}
+#vS .bar button{flex:1 1 150px;padding:14px 16px;font-size:14px}
+#vS .tw{overflow-x:auto}
+#vS table{width:100%;border-collapse:collapse}
+#vS th{font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--mu);text-align:left;padding:6px;white-space:nowrap}
+#vS td{padding:4px 5px;border-top:1px solid var(--ln)}
+#vS td input,#vS td select{margin:0;padding:6px 8px;min-width:58px}
+#vS td input[data-f=name]{min-width:120px}
+#vS td .x{background:transparent;color:var(--rd);padding:6px 10px}
+#vS .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+#vS .card{background:var(--p2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px}
+#vS .card small{display:block;color:var(--mu);font-size:11px;text-transform:uppercase;letter-spacing:.8px}
+#vS .card b{font-size:22px;font-weight:800}
+#vS .card i{font-size:13px;color:var(--mu);font-style:normal;font-weight:400}
+#vS .card.gold b{color:var(--go)}
+#vS .card.ok b{color:var(--em)}
+#vS .card.bad b{color:var(--rd)}
+#vS .bd{display:inline-block;padding:4px 10px;border-radius:99px;background:var(--p2);border:1px solid var(--ln);font-size:12px;margin:10px 6px 0 0}
+#vS .bd.ok{background:#10b9811f;border-color:var(--em);color:var(--em)}
+#vS .bd.bad{background:#f0524f1f;border-color:var(--rd);color:var(--rd)}
+#vS .charts{display:grid;grid-template-columns:3fr 2fr;gap:16px}
+#vS .charts .box{height:300px;position:relative}
+#vS .cols td{text-align:center;font-variant-numeric:tabular-nums;padding:3px 4px}
+#vS .cols td:first-child{color:var(--mu)}
+#vS .cols tr.gr td{border-top:3px solid var(--go)}
+#vS .h{color:var(--em);font-weight:700}
+#vS .m{color:var(--rd)}
+#vS .alt{color:var(--go);font-weight:700}
+#vS .empty{text-align:center;color:var(--mu);padding:60px 20px}
+#vS #ov{position:fixed;inset:0;background:#000a;display:none;place-items:center;z-index:20}
+#vS #ov.on{display:grid}
+#vS .ld{background:var(--p);border:1px solid var(--ln);border-radius:14px;padding:24px 32px;text-align:center;min-width:260px}
+#vS .sp{width:34px;height:34px;border:4px solid var(--ln);border-top-color:var(--em);border-radius:50%;margin:0 auto 12px;animation:r .8s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}
+#vS .pg{height:6px;background:var(--ln);border-radius:9px;overflow:hidden;margin-top:10px}
+#vS .pg i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--em),var(--go));transition:width .25s}
+#vS #toast{position:fixed;right:20px;bottom:20px;padding:12px 18px;border-radius:10px;background:var(--p2);border:1px solid var(--em);transform:translateY(90px);opacity:0;transition:.3s;z-index:30;max-width:340px}
+#vS #toast.on{transform:none;opacity:1}
+#vS #toast.err{border-color:var(--rd)}
+#vS [hidden]{display:none!important}
+@media(max-width:980px){#vS .wrap{grid-template-columns:1fr;padding:14px}
+#vS .charts{grid-template-columns:1fr}
+}
+header.top nav{width:auto!important;flex-wrap:wrap}
+#vS{border-radius:20px}
+.P summary{cursor:pointer;font-weight:800;font-size:18px;min-height:32px}.P details p{line-height:1.6;max-width:75ch}
+.P .gf{margin:14px 0;border:2px dashed var(--bd);border-radius:14px;padding:14px;overflow-x:auto}.P figcaption{color:var(--mu);font-size:13px;margin-top:8px}
+.P .gb{display:inline-block;padding:9px 12px;margin:3px;border-radius:12px;border:1px solid var(--bd);background:#1b2750;font-weight:700;font-size:14px;text-align:center}
+.P .gb.go{background:linear-gradient(135deg,#22e07a,#06b6d4);color:#04210f}.P .gb.go2{background:linear-gradient(135deg,#a78bfa,#f472b6);color:#1b0b2e}.P .gb.gold{background:#f5c542;color:#04120b}.P .gb.k1{box-shadow:0 0 0 2px var(--ac)}
+.P .gh{display:inline-block;color:#fbbf24;font-weight:800}.P .gh .gb{outline:3px solid #fbbf24;outline-offset:2px;margin-right:8px}
+.P .gflow{display:flex;flex-wrap:wrap;align-items:center;gap:4px}.P .gr{display:grid;grid-template-columns:230px 1fr;gap:10px;align-items:center;border-top:1px solid var(--bd)}
+.P .gt{border-collapse:collapse}.P .gt td,.P .gt th{padding:4px 8px;text-align:left}
+@media(max-width:700px){.P .gr{grid-template-columns:1fr;gap:0;padding-top:6px}.P .gr p{margin-top:2px}}
+</style></head><body>
+<div class="P wrap">
+<header class="top"><div class="logo"><span class="ball">⚽</span><div><div class="brand">Quote Pronostici</div><div class="tag">Percentuali, quote reali e vantaggio sui bookmaker</div></div></div>
+<nav><button id="nq" class="on" onclick="go('')">Pagina Quote</button><button id="na" onclick="go('archivio')">Eventi selezionati <span id="ac"></span></button><button id="ns" onclick="go('sistemi')">Sistemi</button><button id="nh" onclick="go('salvati')">Archivio Sistemi <span id="hc"></span></button></nav></header>
+<div class="card cnt"><b id="cnt">Chiamate restanti: ...</b><div class="mu" id="cnt2"></div></div>
+
+<div id="pg" style="display:none"><div class="row"><button onclick="go('')">Torna alle quote</button><button onclick="document.querySelectorAll('#pg details').forEach(d=>d.open=true)">Apri tutte le sezioni</button></div><details class="card" open><summary>Come funziona, in breve</summary><p>Il programma calcola le percentuali dalle quote, ti fa scegliere le partite che vuoi e ci costruisce sopra un sistema. Il percorso è sempre questo:</p><figure class="gf"><div class="gflow"><span class="gb go">1. Pagina Quote</span>➜<span class="gb go">2. Eventi selezionati</span>➜<span class="gb gold">3. Sistemi</span>➜<span class="gb ">4. Archivio Sistemi</span></div><figcaption>Le quattro tappe, nell’ordine</figcaption></figure><p>Le quattro voci sono i tasti in alto: premendone uno cambi pagina. Il numero tra parentesi indica quanti elementi contiene quell’archivio. Per scaricare le quote serve internet; il riquadro “Chiave attiva” mostra quante chiamate ti restano.</p></details><details class="card"><summary>1. Pagina Quote</summary><figure class="gf"><div class="gbox"><span class="gb ">Filtra: serie…</span> <span class="gb ">Serie A ▾</span><br><span class="gh"><span class="gb go">Percentuali e quote (primi 4 giorni)</span> 👈 premi qui</span></div><figcaption>Scegli il campionato, poi premi “Percentuali e quote” oppure “Tutte le quote”. Quando appaiono le partite, porta quelle che vuoi in Eventi selezionati.</figcaption></figure><div class="gr"><div><span class="gb ">Filtra sport/campionato</span></div><p>Scrivi una parte del nome, per esempio “serie”, per accorciare l’elenco.</p></div><div class="gr"><div><span class="gb ">Menu campionato ▾</span></div><p>Scegli il campionato da analizzare.</p></div><div class="gr"><div><span class="gb go">Percentuali e quote</span></div><p>Mostra le partite dei primi 4 giorni e mette in evidenza con ★ le 2 con la percentuale più alta su 1 o 2. Non salva nulla da solo.</p></div><div class="gr"><div><span class="gb go2">Tutte le quote</span></div><p>Mostra tutte le partite disponibili e mette in evidenza con ★ le 2 con la percentuale più alta.</p></div><div class="gr"><div><span class="gb ">+ Porta in Eventi selezionati</span></div><p>Si trova su ogni partita e salva solo quella. Dopo diventa “✓ Negli eventi selezionati”.</p></div><div class="gr"><div><span class="gb go">Porta tutte in Eventi selezionati</span></div><p>Sta sopra l’elenco e salva in una volta tutte le partite mostrate, non solo le 2 con la ★.</p></div><div class="gr"><div><span class="gb ">Apri Eventi selezionati</span></div><p>Ti porta alla pagina con le partite che hai scelto.</p></div><figure class="gf"><div class="gbox"><b>★ Squadra A - Squadra B</b><div class="gflow"><span class="gb k1">1<br>55%<br>q 1.82<br>book 2.00 +10%</span><span class="gb ">X<br>25%<br>q 4.00</span><span class="gb ">2<br>20%<br>q 5.00</span><span class="gb ">1X<br>80%</span><span class="gb ">X2<br>45%</span><span class="gb ">12<br>75%</span><span class="gb ">+ Porta in Eventi selezionati</span></div></div><figcaption>Esempio di partita</figcaption></figure><p><b>q</b> è la quota reale (1 diviso la probabilità). <b>book</b> è la miglior quota dei bookmaker: se supera la reale diventa verde, con il vantaggio in %. 1X, X2 e 12 sono le doppie chance. Un vantaggio positivo non assicura la vincita.</p></details><details class="card"><summary>2. Eventi selezionati</summary><figure class="gf"><div class="gbox"><span class="gb ">Usa le quote dei bookmaker ▾</span> <span class="gh"><span class="gb go">Vai a Sistemi Garanzia</span> 👈 premi qui</span></div><figcaption>Scegli le quote e passa ai sistemi</figcaption></figure><p>Qui trovi solo le partite che hai portato tu dalla Pagina Quote, ordinate dalla percentuale più alta su 1 o 2. Restano salvate in questo browser finché non le elimini.</p><div class="gr"><div><span class="gb ">JSON</span></div><p>Scarica i dati completi degli eventi selezionati.</p></div><div class="gr"><div><span class="gb ">Excel</span></div><p>Scarica una tabella per Excel.</p></div><div class="gr"><div><span class="gb ">PDF</span></div><p>Scarica un documento da stampare.</p></div><div class="gr"><div><span class="gb ">TXT</span></div><p>Scarica un testo semplice.</p></div><div class="gr"><div><span class="gb ">✕</span></div><p>Elimina quella partita. Togli le partite vecchie o che non vuoi nel sistema prima di passare avanti.</p></div><div class="gr"><div><span class="gb ">Quote da usare ▾</span></div><p>Quote dei bookmaker oppure quote reali.</p></div><div class="gr"><div><span class="gb go">Vai a Sistemi Garanzia</span></div><p>Copia tutti gli eventi selezionati, con nomi e quote, nel riquadro Partite. Sostituisce quelle già presenti.</p></div></details><details class="card"><summary>3. Sistemi: impostazioni</summary><figure class="gf"><table class="gt"><tr><th>Partita</th><th>Base</th><th>Secondaria</th><th>Quote 1 X 2 · 1X 12 X2</th><th></th></tr><tr><td>A - B</td><td><span class="gb ">1 ▾</span></td><td><span class="gb ">X ▾</span></td><td>2.00 · 4.00 · 5.00 · 1.33 · 1.43 · 2.22</td><td><span class="gb ">✕</span></td></tr></table><figcaption>Il riquadro Partite</figcaption></figure><p><b>Base</b> è il segno principale (1, X o 2), <b>Secondaria</b> il secondo, che può essere un segno singolo oppure una doppia chance (1X, 12, X2); — se vuoi una fissa. Ogni partita ha le quote 1, X, 2, 1X, 12 e X2: puoi correggere nomi e quote. Con le quote dei bookmaker le doppie sono ricavate dalle migliori quote dei singoli esiti, quindi controllale e correggile se hai quella reale. <b>Risultato reale</b> si compila a partite finite.</p><div class="gr"><div><span class="gb ">+ Aggiungi partita</span></div><p>Aggiunge una riga da compilare a mano.</p></div><div class="gr"><div><span class="gb ">✕</span></div><p>Toglie la riga.</p></div><div class="gr"><div><span class="gb ">6 doppie – ogni 3 almeno 2</span></div><p>Esempio pronto. Attenzione: sostituisce le tue partite.</p></div><div class="gr"><div><span class="gb ">8 partite – 7 su 8</span></div><p>Esempio con 5 doppie e 3 fisse. Sostituisce le tue partite.</p></div><div class="gr"><div><span class="gb ">10 doppie – 8 su 10</span></div><p>Esempio con blocchi 5/4. Sostituisce le tue partite.</p></div><div class="gr"><div><span class="gb ">Puntata unitaria</span></div><p>Euro per ogni colonna.</p></div><div class="gr"><div><span class="gb ">Garanzia globale: Attiva</span></div><p>Chiedi almeno K segni base giusti sul totale. Esempio: 8 partite e K = 7 significa al massimo 1 sbagliata.</p></div><div class="gr"><div><span class="gb ">Garanzia a blocchi: Attiva</span></div><p>Le doppie sono divise in gruppi di M, e in ogni gruppo almeno N basi devono essere giuste.</p></div><div class="gr"><div><span class="gb ">Salva</span></div><p>Memorizza partite e impostazioni attuali (una sola configurazione).</p></div><div class="gr"><div><span class="gb ">Carica</span></div><p>Richiama la configurazione salvata.</p></div><p>Se spegni entrambe le garanzie ottieni una sola colonna, quella base. Massimo 13 doppie.</p></details><details class="card"><summary>3. Sistemi: sviluppo e risultati</summary><figure class="gf"><div class="gbox"><span class="gh"><span class="gb gold">Sviluppa Sistema</span> 👈 premi qui</span></div><figcaption>Quando le partite sono pronte</figcaption></figure><p><b>Esempio:</b> 6 doppie, blocchi “ogni 3 almeno 2”. Le colonne scendono da 64 a 16: con 1 € a colonna spendi 16 €. Hai la colonna tutta giusta solo se in ogni gruppo di 3 sbaglia al massimo una base (e il segno giusto è la doppia) e le eventuali fisse sono esatte.</p><div class="gr"><div><span class="gb gold">Sviluppa Sistema</span></div><p>Crea il sistema ridotto e lo salva in Archivio Sistemi.</p></div><div class="gr"><div><span class="gb ">Integrale</span></div><p>Crea tutte le combinazioni: costa di più, e anche questo viene salvato.</p></div><div class="gr"><div><span class="gb ">Simula Risultati</span></div><p>Prima scegli tutti i risultati reali; poi vedi colonne vincenti, incasso e profitto.</p></div><div class="gr"><div><span class="gb ">Esporta Excel</span></div><p>Scarica colonne e riepilogo.</p></div><div class="gr"><div><span class="gb ">Copia Colonne</span></div><p>Copia le colonne per incollarle altrove.</p></div><p>Compaiono anche costo, risparmio, due grafici e la tabella delle colonne (al massimo 200 a video). In oro i segni presi dalla doppia.</p></details><details class="card"><summary>4. Archivio Sistemi</summary><figure class="gf"><div class="gbox"><span class="gb ">Sistema del sabato</span><p>6 partite · 16 colonne · 16,00 €</p><span class="gh"><span class="gb go">Apri sistema e colonne</span> 👈 premi qui</span> <span class="gb ">Elimina</span></div><figcaption>Un sistema salvato</figcaption></figure><div class="gr"><div><span class="gb ">Nome del sistema</span></div><p>Toccalo per rinominarlo.</p></div><div class="gr"><div><span class="gb ">Vedi partite</span></div><p>Elenca segni, quote ed esiti.</p></div><div class="gr"><div><span class="gb go">Apri sistema e colonne</span></div><p>Lo riporta nella pagina Sistemi. Qui puoi inserire i risultati e simulare.</p></div><div class="gr"><div><span class="gb ">Elimina</span></div><p>Va premuto due volte, per sicurezza.</p></div><div class="gr"><div><span class="gb ">Scarica copia di sicurezza</span></div><p>Salva tutto l’archivio in un file.</p></div><div class="gr"><div><span class="gb ">Scegli file (Ripristina)</span></div><p>Rilegge quel file, anche su un altro dispositivo, senza cancellare i sistemi presenti.</p></div><p>I dati restano nel browser: non usare la navigazione in incognito e non cancellare i dati di navigazione.</p></details></div>
+<div id="pq">
+<div class="row"><button class="go2" onclick="go('guida')">📖 Guida: come funziona il programma</button></div>
+<div class="card">
+<div class="row"><input id="flt" placeholder="Filtra sport/campionato..." oninput="fill()"><select id="sp"></select></div>
+<div class="row"><button class="go" onclick="quote()">Percentuali e quote (primi 4 giorni)</button><button class="go2" onclick="quote(true)">Tutte le quote</button></div>
+<div class="mu">q = quota reale (1 ÷ probabilità). book = miglior quota dei bookmaker; se supera la quota reale diventa verde con il vantaggio in %.</div>
+</div>
+<div id="o" class="list"></div>
+</div>
+
+<div id="pa" style="display:none">
+<div class="card"><h2>Eventi selezionati</h2>
+<div class="mu">Ordinate per % più alta su 1 o 2 · ✕ per eliminare</div>
+<div class="row exr"><button onclick="exp('json')">JSON</button><button onclick="exp('xlsx')">Excel</button><button onclick="exp('pdf')">PDF</button><button onclick="exp('txt')">TXT</button></div>
+<div class="mu" id="em">Esporta gli eventi selezionati in uno di questi formati (Excel e PDF richiedono internet).</div></div>
+<div class="card"><div class="row"><select id="tq" aria-label="Quote da usare"><option value="book">Usa le quote dei bookmaker</option><option value="real">Usa le quote reali</option></select><button class="go" onclick="toSys()">Vai a Sistemi Garanzia</button></div></div>
+<div id="al" class="list"></div>
+</div>
+</div>
+<div id="vS">
+
+
+<div class="wrap">
+<aside>
+  <section><h3>Esempi pronti</h3><div class="col">
+    <button class="ghost" data-p="0">6 doppie – ogni 3 almeno 2</button>
+    <button class="ghost" data-p="1">8 partite (5 doppie) – 7 su 8</button>
+    <button class="ghost" data-p="2">10 doppie – 8 su 10 + blocchi 5/4</button>
+  </div></section>
+  <section><h3>Puntata</h3>
+    <label for="stake">Puntata unitaria per colonna (€)</label>
+    <input id="stake" type="number" min="0.1" step="0.1" value="1">
+  </section>
+  <section><h3>Garanzia globale</h3>
+    <label class="chk"><input type="checkbox" id="gOn"> Attiva</label>
+    <label for="gK">Almeno K segni base giusti sul totale</label>
+    <input id="gK" type="number" min="0" value="5">
+  </section>
+  <section><h3>Garanzia a blocchi</h3>
+    <label class="chk"><input type="checkbox" id="bOn" checked> Attiva</label>
+    <div class="row">
+      <div><label for="bM">Ogni gruppo di M</label><input id="bM" type="number" min="1" value="3"></div>
+      <div><label for="bN">Almeno N</label><input id="bN" type="number" min="0" value="2"></div>
+    </div>
+    <p class="note">Le doppie sono raggruppate in ordine (es. di 3 in 3). Almeno N segni base giusti in ogni gruppo: in ogni colonna girano al massimo M−N segni della doppia per gruppo. Vale anche per un ultimo gruppo incompleto.</p>
+  </section>
+  <section><h3>Configurazione</h3>
+    <div class="row"><button class="ghost" id="save">Salva</button><button class="ghost" id="load">Carica</button></div>
+  </section>
+</aside>
+
+<main>
+  <div class="box">
+    <h3>Partite</h3>
+    <div class="tw"><table>
+      <thead><tr><th>#</th><th>Partita</th><th>Base</th><th>Secondaria</th><th>Quota 1</th><th>Quota X</th><th>Quota 2</th><th>Quota 1X</th><th>Quota 12</th><th>Quota X2</th><th>Risultato reale</th><th></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <div class="row" style="margin-top:12px;max-width:260px"><button class="ghost" id="add">+ Aggiungi partita</button></div>
+  </div>
+
+  <div class="bar">
+    <button class="gold" id="bRed">Sviluppa Sistema</button>
+    <button class="ghost" id="bFull">Integrale (tutte le colonne)</button>
+    <button class="ghost" id="bSim">Simula Risultati</button>
+    <button class="ghost" id="bXls">Esporta Excel</button>
+    <button class="ghost" id="bCpy">Copia Colonne</button>
+  </div>
+
+  <div class="box empty" id="empty">Imposta le partite e le garanzie, poi premi <b>Sviluppa Sistema</b>.</div>
+
+  <div id="out" hidden style="display:flex;flex-direction:column;gap:16px">
+    <div class="box"><div class="grid" id="stats"></div><div id="badges"></div></div>
+    <div class="box" id="sim" hidden></div>
+    <div class="charts"><div class="box"><canvas id="c1"></canvas></div><div class="box"><canvas id="c2"></canvas></div></div>
+    <div class="box">
+      <h3>Schedina: base, secondaria e colonne</h3>
+      <div class="tw"><table class="cols"><thead id="th"></thead><tbody id="tb"></tbody></table></div>
+      <p class="note" id="tn"></p>
+    </div>
+  </div>
+</main>
+</div>
+
+<div id="ov"><div class="ld"><div class="sp"></div><div id="ovm">Calcolo…</div><div class="pg"><i id="pgi"></i></div></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+</div>
+<div class="P wrap" id="vH"><div class="card"><h2>Archivio sistemi</h2><div class="mu">I sistemi restano salvati in questo browser. Fai ogni tanto una copia di sicurezza.</div>
+<div class="row"><button id="bk">Scarica copia di sicurezza</button><label class="mu">Ripristina da una copia<input type="file" id="rs" accept=".json"></label></div><div class="mu" id="hm"></div></div><div id="hl" class="list"></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>(()=>{
+/* ===== Stato ===== */
+const SI={'1':0,X:1,'2':2,'1X':3,'12':4,X2:5};   /* indice della quota per ogni segno (singoli e doppie chance) */
+const SECS=['','1','X','2','1X','12','X2'];       /* segni selezionabili nella colonna Secondaria */
+const baseOf=s=>s[0], altOf=s=>s.slice(1);        /* set = base + secondaria (es. '1X' = base 1, secondaria X; '21X' = base 2, secondaria 1X) */
+const hit=(sg,r)=>!!sg&&!!r&&sg.includes(r);       /* il segno (anche doppia) copre il risultato? */
+const fixOdds=r=>{if(!Array.isArray(r.odds))r.odds=[];while(r.odds.length<6)r.odds.push(0);return r};
+const PRESETS=[
+ {sets:['1X','X2','12','1X','12','X2'],g:null,b:[3,2]},
+ {sets:['1','1X','2','X2','12','1','1X','X2'],g:7,b:null},
+ {sets:['1X','X2','12','1X','X2','12','1X','12','X2','1X'],g:8,b:[5,4]}
+];
+let rows=[], sys=null, charts={};
+const $=id=>document.getElementById(id), tick=()=>new Promise(r=>setTimeout(r,25));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const eur=v=>v.toLocaleString('it-IT',{style:'currency',currency:'EUR'});
+/* popcount a 32 bit */
+const pc=x=>{x-=(x>>1)&0x55555555;x=(x&0x33333333)+((x>>2)&0x33333333);return Math.imul((x+(x>>4))&0x0f0f0f0f,0x01010101)>>>24};
+
+/* ===== UI helper ===== */
+let tt; function toast(m,t){const e=$('toast');e.textContent=m;e.className='on'+(t=='err'?' err':'');clearTimeout(tt);tt=setTimeout(()=>e.className='',3200)}
+function busy(on,msg,p){$('ov').classList.toggle('on',on);if(msg)$('ovm').textContent=msg;if(p!=null)$('pgi').style.width=p+'%'}
+
+/* ===== Tabella partite ===== */
+function renderRows(){
+  $('rows').innerHTML=rows.map((r,i)=>`<tr>
+   <td>${i+1}</td>
+   <td><input data-i="${i}" data-f="name" value="${esc(r.name)}" aria-label="Partita ${i+1}"></td>
+   <td><select data-i="${i}" data-f="base" aria-label="Segno base">${['1','X','2'].map(s=>`<option${s==r.set[0]?' selected':''}>${s}</option>`).join('')}</select></td>
+   <td><select data-i="${i}" data-f="alt" aria-label="Segno secondaria">${SECS.filter(s=>s!=r.set[0]).map(s=>`<option value="${s}"${s==altOf(r.set)?' selected':''}>${s||'—'}</option>`).join('')}</select></td>
+   ${[0,1,2,3,4,5].map(k=>`<td><input type="number" min="1" step="0.01" data-i="${i}" data-f="o${k}" value="${r.odds[k]||''}" aria-label="Quota ${['1','X','2','1X','12','X2'][k]}"></td>`).join('')}
+   <td><select data-i="${i}" data-f="res" aria-label="Risultato reale">${['','1','X','2'].map(s=>`<option value="${s}"${s==r.res?' selected':''}>${s||'—'}</option>`).join('')}</select></td>
+   <td><button class="x" data-del="${i}" aria-label="Rimuovi">✕</button></td></tr>`).join('');
+}
+const newRow=(n,s='1X')=>({name:n,set:s,odds:[0,0,0,0,0,0],res:''});
+const onEdit=e=>{
+  const t=e.target,f=t.dataset.f,i=+t.dataset.i; if(!f)return;
+  if(f=='name')rows[i].name=t.value;
+  else if(f[0]=='o'){rows[i].odds[+f[1]]=parseFloat(t.value)||0;if(sys)renderOut()}
+  else if(f=='res'){rows[i].res=t.value;if(sys){sys.sim=null;renderOut()}}
+  else if(f=='base'||f=='alt'){const r=rows[i];const b=f=='base'?t.value:r.set[0];let a=f=='alt'?t.value:altOf(r.set);if(a==b)a='';r.set=b+a;sys=null;if(f=='base')renderRows();renderOut()}
+};
+$('rows').addEventListener('input',onEdit);$('rows').addEventListener('change',onEdit);
+$('rows').addEventListener('click',e=>{const d=e.target.dataset.del;if(d!=null){rows.splice(+d,1);sys=null;renderRows();renderOut()}});
+$('add').onclick=()=>{rows.push(newRow('Partita '+(rows.length+1)));sys=null;renderRows();renderOut()};
+
+/* ===== Modello: spazio degli scenari ===== */
+/* Colonna base = tutti i bit a 0; bit k = 1 -> la doppia k usa il segno alternativo.
+   A = insieme delle "deviazioni dalla base" ammesse dalle garanzie: il sistema ridotto contiene
+   esattamente le colonne in A. Le partite senza doppia si considerano giuste. */
+function model(){
+  const N=rows.length, sets=rows.map(r=>r.set), dIdx=[], pos=[];
+  sets.forEach((s,i)=>{if(s.length>=2){pos[i]=dIdx.length;dIdx.push(i)}else pos[i]=-1});
+  const d=dIdx.length; if(d>13)throw'Massimo 13 doppie (prestazioni nel browser)';
+  const gOn=$('gOn').checked,K=+$('gK').value,bOn=$('bOn').checked,M=+$('bM').value,Nb=+$('bN').value;
+  let eg=d; if(gOn){if(!(K>=0&&K<=N))throw'K deve essere tra 0 e il numero di partite';eg=Math.min(d,N-K)}else if(!bOn)eg=0;
+  const blocks=[];
+  if(bOn){
+    if(!(M>=1&&Nb>=0&&Nb<=M))throw'Parametri blocco non validi (N ≤ M)';
+    for(let s=0;s<d;s+=M){
+      const g=dIdx.slice(s,s+M);let mask=0;
+      g.forEach(i=>mask|=1<<pos[i]);
+      blocks.push({mask,e:Math.min(M-Nb,g.length)});
+    }
+  }
+  const size=1<<d,A=[];
+  for(let x=0;x<size;x++){if(pc(x)<=eg&&blocks.every(b=>pc(x&b.mask)<=b.e))A.push(x)}
+  return{N,sets,dIdx,pos,d,size,A,eg,K:gOn?K:null,blocks,M,Nb};
+}
+const signs=(m,c)=>m.sets.map((s,i)=>m.pos[i]<0?s:(((c>>m.pos[i])&1)?altOf(s):baseOf(s)));
+
+/* ===== Verifica e distribuzione =====
+   Per ogni scenario (tutte le combinazioni base/alternativa) calcola gli errori della miglior colonna;
+   cov = scenari rispettosi delle garanzie che hanno una colonna con 0 errori. */
+function stats(m,cols){
+  if(cols.length==m.size)return{cov:m.A.length,hist:[m.size]};
+  const isA=new Uint8Array(m.size);m.A.forEach(a=>isA[a]=1);
+  const hist=[];let cov=0;
+  for(let r=0;r<m.size;r++){let best=99;
+    for(let j=0;j<cols.length;j++){const p=pc(cols[j]^r);if(p<best)best=p}
+    if(isA[r]&&best==0)cov++;hist[best]=(hist[best]||0)+1}
+  for(let i=0;i<hist.length;i++)hist[i]=hist[i]||0;
+  return{cov,hist};
+}
+
+/* ===== Generazione ===== */
+async function gen(mode){
+  let m;try{if(!rows.length)throw'Aggiungi almeno una partita';m=model()}catch(e){return toast(e,'err')}
+  busy(true,'Calcolo in corso…',5);await tick();
+  let cols;
+  if(mode=='full')cols=Array.from({length:m.size},(_,i)=>i);
+  else cols=m.A.slice();                       // sistema ridotto = colonne ammesse dalle garanzie
+  busy(true,'Verifica garanzia…',92);await tick();
+  const st=stats(m,cols);
+  sys={m,cols,mode,st,sg:cols.map(c=>signs(m,c)),sim:null,eq:false,stk:null,id:openId||Date.now()};openId=null;
+  busy(false);renderOut();
+  toast((mode=='full'?'Sistema completo: ':'Sistema ridotto: ')+cols.length+' colonne');
+}
+
+/* ===== Simulazione ===== */
+function simulate(){
+  if(!sys)return toast('Genera prima un sistema','err');
+  const res=rows.map(r=>r.res);if(res.some(x=>!x))return toast('Inserisci tutti i risultati reali','err');
+  const N=sys.m.N,dist=Array(N+1).fill(0);let best=0,wins=0,payout=0,payNull=false;
+  sys.sg.forEach((sg,k)=>{const h=sg.reduce((a,s,i)=>a+(hit(s,res[i])?1:0),0);dist[N-h]++;if(h>best)best=h;if(h==N){wins++;const pr=prodOf(sg);if(pr==null)payNull=true;else payout+=stakeOf(k)*pr}});
+  /* incasso = somma, per ogni colonna vincente, di puntata x prodotto delle quote dei segni giocati (anche doppie) */
+  const pay=payNull?null:payout;
+  let x=0;res.forEach((s,i)=>{const st=sys.m.sets[i];if(sys.m.pos[i]>=0&&!hit(baseOf(st),s)&&hit(altOf(st),s))x|=1<<sys.m.pos[i]});
+  sys.sim={inA:sys.m.A.includes(x),dist,best,wins,payout:pay,profit:pay==null?null:pay-totalCost(),inSpace:res.every((s,i)=>sys.m.sets[i].includes(s))};
+  renderOut();toast('Simulazione completata');
+}
+const prodOf=sg=>{let p=1;for(let i=0;i<sg.length;i++){const o=rows[i].odds[SI[sg[i]]];if(!(o>0))return null;p*=o}return p};
+const stakeOf=k=>sys&&sys.eq&&sys.stk?sys.stk[k]:(+$('stake').value||0);
+const totalCost=()=>sys.sg.reduce((a,_,k)=>a+stakeOf(k),0);
+const retOf=(sg,k=0)=>{const p=prodOf(sg);return p==null?null:p*stakeOf(k)};
+
+/* ===== Equipara vincita ===== */
+// Nessuna colonna scende sotto 1 €; le puntate cambiano a passi di 0,10 €.
+// - Puntata unitaria > 1 €: si ridistribuisce il costo dell'intero sistema (colonne x puntata)
+//   dando più puntata alle quote basse e meno alle alte (minimo 1 €), così le vincite si avvicinano.
+// - Puntata unitaria <= 1 €: il costo del sistema non basta per stare tutti a 1 €, quindi si
+//   alzano le puntate delle quote basse, scegliendo la soluzione col divario minore tra le vincite.
+function calcEq(){
+  const unit=Math.round((+$('stake').value||0)*100);
+  if(!(unit>0))return null;
+  const pr=sys.sg.map(prodOf);if(pr.some(x=>x==null))return null;
+  const n=pr.length,FL=10;                                      // minimo: 10 passi da 0,10 € = 1 €
+  if(unit>100){
+    const U=Math.round(n*unit/10);
+    const tot=R=>pr.reduce((a,p)=>a+Math.max(FL,R/p),0);       // R = vincita-obiettivo in passi da 0,10 €
+    let lo=0,hi=Math.max(...pr)*U;
+    for(let k=0;k<80;k++){const m=(lo+hi)/2;tot(m)>U?hi=m:lo=m}
+    let u=pr.map(p=>Math.max(FL,Math.floor(lo/p)));let used=u.reduce((a,b)=>a+b,0);
+    while(used<U){let j=0;for(let i=1;i<n;i++)if(u[i]*pr[i]<u[j]*pr[j])j=i;u[j]++;used++}
+    while(used>U){let j=-1;for(let i=0;i<n;i++)if(u[i]>FL&&(j<0||u[i]*pr[i]>u[j]*pr[j]))j=i;if(j<0)break;u[j]--;used--}
+    return u.map(x=>x/10);
+  }
+  const fl=100,lo=Math.min(...pr)*fl,hi=Math.max(...pr)*fl,step=Math.max(1,(hi*1.15-lo)/3000);
+  let best=null;
+  for(let T=lo;T<=hi*1.15;T+=step){
+    const st=pr.map(p=>fl+10*Math.max(0,Math.round((T/p-fl)/10)));
+    let mn=Infinity,mx=-Infinity,cost=0;
+    st.forEach((x,i)=>{const r=x*pr[i];if(r<mn)mn=r;if(r>mx)mx=r;cost+=x});
+    const sp=mx-mn;
+    if(!best||sp<best.sp-1e-9||(Math.abs(sp-best.sp)<=1e-9&&cost<best.cost))best={sp,cost,st}
+  }
+  return best.st.map(x=>x/100);
+}
+function equalize(){
+  if(!sys)return toast('Genera prima un sistema','err');
+  if(sys.eq){sys.eq=false;sys.stk=null;renderOut();return toast('Equiparazione disattivata')}
+  const stk=calcEq();
+  if(!stk)return toast('Per equiparare servono la puntata e tutte le quote','err');
+  sys.stk=stk;sys.eq=true;renderOut();toast('Vincite equiparate');
+}
+window.equalize=equalize;
+
+/* ===== Rendering risultati ===== */
+function renderOut(){
+  $('empty').hidden=!!sys;$('out').hidden=!sys;if(!sys)return;
+  const{m,cols,st,sim}=sys,stake=+$('stake').value||0,ok=st.cov==m.A.length;
+  const rets=sys.sg.map((c,k)=>retOf(c,k)),hasR=rets.every(x=>x!=null),tot=totalCost();
+  const card=(l,v,c='')=>`<div class="card ${c}"><small>${l}</small><b>${v}</b></div>`;
+  let h=card('Partite',m.N)+card('Doppie',m.d)+card('Colonne',`${cols.length} <i>/ ${m.size}</i>`,'gold')+`<div class="card gold"><small>Costo totale</small><b>${eur(tot)}</b>${sys.eq?` <i>(base ${eur(cols.length*stake)})</i>`:''}<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px"><button class="${sys.eq?'gold':'ghost'}" onclick="equalize()" aria-pressed="${sys.eq}" style="padding:8px 12px;font-size:13px">${sys.eq?'✔ ':''}Equipara vincita</button>${sys.eq?`<span><small style="display:inline">Nuova somma giocata</small> <b style="font-size:16px">${eur(tot)}</b></span>`:''}</div></div>`
+   +card('Risparmio',((1-cols.length/m.size)*100).toFixed(1)+'%')+card('Scenari con jackpot',(cols.length/m.size*100).toFixed(1)+'%','ok');
+  if(hasR)h+=card('Ritorno se vinci',eur(Math.min(...rets))+(Math.max(...rets)>Math.min(...rets)+.005?' – '+eur(Math.max(...rets)):''));
+  $('stats').innerHTML=h;
+  let b=`<span class="bd ${ok?'ok':'bad'}">${ok?'✔ Garanzia verificata':'✘ Garanzia NON raggiunta'}</span>`;
+  if(m.K!=null)b+=`<span class="bd">Globale: almeno ${m.K} su ${m.N}</span>`;
+  if(m.blocks.length)b+=`<span class="bd">Blocchi: ogni ${m.M} almeno ${m.Nb} base giusti</span>`;
+  b+=`<span class="bd">${sys.mode=='full'?'Sistema completo':'Sistema ridotto (condizionato)'}</span>`;
+  $('badges').innerHTML=b;
+  const sb=$('sim');sb.hidden=!sim;
+  if(sim){
+    const d=sim.dist.map((v,e)=>v?`${e} err.: <b>${v}</b>`:'').filter(Boolean).join(' · ');
+    sb.innerHTML=`<h3>Simulazione</h3><div class="grid">${card('Colonne vincenti',sim.wins,sim.wins?'ok':'bad')}${card('Miglior colonna',sim.best+' / '+m.N+' corrette')}
+     ${sim.payout!=null?card('Incasso',eur(sim.payout))+card('Profitto',eur(sim.profit),sim.profit>=0?'ok':'bad'):card('Incasso','inserisci le quote')}</div>
+     <p class="note">Colonne per numero di errori: ${d}</p>${!sim.inSpace?'<p class="note" style="color:var(--go)">Attenzione: almeno un risultato è fuori dai segni scelti.</p>':(sim.inA?'':'<p class="note" style="color:var(--go)">Le condizioni di garanzia non erano rispettate: nessun jackpot garantito.</p>')}`;
+  }
+  keep();drawCharts();drawTable();
+}
+function drawCharts(){
+  if(typeof Chart=='undefined')return;
+  Chart.defaults.color='#8ca699';Chart.defaults.borderColor='#21392d';
+  const{st,sim,m}=sys,data=sim?sim.dist.slice(0,Math.max(...sim.dist.map((v,i)=>v?i:0))+1):st.hist;
+  const lab=data.map((_,i)=>i+' err.');
+  Object.values(charts).forEach(c=>c.destroy());
+  charts.a=new Chart($('c1'),{type:'bar',data:{labels:lab,datasets:[{data,backgroundColor:'#10b981',borderRadius:6}]},
+    options:{maintainAspectRatio:false,plugins:{legend:{display:false},title:{display:true,text:sim?'Colonne per numero di errori (risultati reali)':'Scenari per errori della miglior colonna',color:'#edf5f0'}}}});
+  charts.b=new Chart($('c2'),{type:'doughnut',data:{labels:st.hist.map((_,i)=>i+' errori'),datasets:[{data:st.hist,backgroundColor:['#f5c542','#10b981','#059669','#f0524f','#8ca699','#2c4a3b'],borderColor:'#0f1b15'}]},
+    options:{maintainAspectRatio:false,plugins:{title:{display:true,text:'Copertura: errori della miglior colonna',color:'#edf5f0'},legend:{position:'bottom'}}}});
+}
+/* Righe = partite, colonne = colonne di gioco */
+const newGroup=i=>{const{m}=sys;return m.blocks.length&&m.pos[i]>0&&m.pos[i]%m.M==0};
+function drawTable(){
+  const{m,sg,sim}=sys,view=sg.slice(0,200),hasR=view.every((c,k)=>retOf(c,k)!=null);
+  $('th').innerHTML='<tr><th>Partita</th><th>Base</th><th>Secondaria</th>'+view.map((_,k)=>`<th>${k+1}</th>`).join('')+'</tr>';
+  let h=rows.map((r,i)=>`<tr${newGroup(i)?' class="gr"':''}><td>${esc(r.name)}</td><td><b>${baseOf(r.set)}</b></td><td class="alt">${altOf(r.set)||'—'}</td>${view.map(c=>`<td class="${sim?(hit(c[i],r.res)?'h':'m'):(c[i]!=baseOf(r.set)?'alt':'')}">${c[i]}</td>`).join('')}</tr>`).join('');
+  const foot=(l,f)=>`<tr class="gr"><td colspan="3">${l}</td>${view.map((c,k)=>`<td>${f(c,k)}</td>`).join('')}</tr>`;
+  if(sim)h+=foot('Esatti',c=>c.filter((x,i)=>hit(x,rows[i].res)).length);
+  if(sys.eq)h+=foot('Puntata',(c,k)=>eur(stakeOf(k)));
+  if(hasR)h+=foot('Ritorno se vincente',(c,k)=>eur(retOf(c,k)));
+  $('tb').innerHTML=h;$('tn').textContent=`Mostrate ${view.length} di ${sg.length} colonne. In oro i segni presi dalla secondaria.`;
+}
+
+/* ===== Export / copia ===== */
+function copyText(t){
+  const fb=()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('Colonne copiate')}catch(e){toast('Copia non riuscita','err')}a.remove()};
+  navigator.clipboard?navigator.clipboard.writeText(t).then(()=>toast('Colonne copiate'),fb):fb();
+}
+$('bCpy').onclick=()=>sys?copyText(rows.map((r,i)=>sys.sg.map(c=>c[i]).join('\t')).join('\n')):toast('Genera prima un sistema','err');
+$('bXls').onclick=()=>{
+  if(!sys)return toast('Genera prima un sistema','err');if(typeof XLSX=='undefined')return toast('Libreria Excel non caricata (serve internet)','err');
+  const{m,cols,sg,sim,st}=sys,stake=+$('stake').value||0,hasR=sg.every((s,k)=>retOf(s,k)!=null);
+  const head=['Partita','Base','Secondaria',...sg.map((_,k)=>'Col '+(k+1))];
+  const body=rows.map((r,i)=>[r.name,baseOf(r.set),altOf(r.set),...sg.map(c=>c[i])]);
+  if(sim)body.push(['Esatti','','',...sg.map(c=>c.filter((x,i)=>hit(x,rows[i].res)).length)]);
+  if(sys.eq)body.push(['Puntata €','','',...sg.map((c,k)=>stakeOf(k))]);
+  if(hasR)body.push(['Ritorno €','','',...sg.map((c,k)=>+retOf(c,k).toFixed(2))]);
+  const sum=[['Partite',m.N],['Doppie',m.d],['Colonne',cols.length],['Colonne sistema completo',m.size],['Puntata unitaria',stake],['Costo totale',+totalCost().toFixed(2)],['Vincite equiparate',sys.eq?'sì':'no'],['Scenari con jackpot %',+(cols.length/m.size*100).toFixed(2)],['Garanzia globale (K)',m.K==null?'-':m.K],['Blocchi',m.blocks.length?`ogni ${m.M} almeno ${m.Nb}`:'-']];
+  const wb=XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([head,...body]),'Colonne');
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(sum),'Riepilogo');
+  XLSX.writeFile(wb,'sistema_garanzia.xlsx');toast('File Excel creato');
+};
+
+/* ===== Salvataggio / esempi ===== */
+const CFG=['stake','gK','bM','bN'],CHK=['gOn','bOn'];
+function save(){try{localStorage.setItem('sg_v1',JSON.stringify({rows,v:Object.fromEntries(CFG.map(k=>[k,$(k).value])),c:Object.fromEntries(CHK.map(k=>[k,$(k).checked]))}));toast('Configurazione salvata')}catch(e){toast('Salvataggio non disponibile','err')}}
+function load(silent){
+  try{const s=JSON.parse(localStorage.getItem('sg_v1'));if(!s)return false;rows=s.rows.map(fixOdds);CFG.forEach(k=>$(k).value=s.v[k]);CHK.forEach(k=>$(k).checked=s.c[k]);sys=null;renderRows();renderOut();if(!silent)toast('Configurazione caricata');return true}
+  catch(e){if(!silent)toast('Nessuna configurazione salvata','err');return false}
+}
+function preset(n){
+  const p=PRESETS[n];rows=p.sets.map((s,i)=>newRow('Partita '+(i+1),s));
+  $('gOn').checked=p.g!=null;if(p.g!=null)$('gK').value=p.g;
+  $('bOn').checked=!!p.b;if(p.b){$('bM').value=p.b[0];$('bN').value=p.b[1]}
+  sys=null;renderRows();renderOut();toast('Esempio caricato: premi "Sviluppa Sistema"');
+}
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>preset(+b.dataset.p));
+$('save').onclick=save;$('load').onclick=()=>load(false);
+$('bFull').onclick=()=>gen('full');$('bRed').onclick=()=>gen('red');$('bSim').onclick=simulate;
+$('stake').addEventListener('input',()=>{if(!sys)return;if(sys.eq){const k=calcEq();if(k)sys.stk=k;else{sys.eq=false;sys.stk=null}}renderOut()});
+
+/* ===== Archivio sistemi ===== */
+let openId=null;
+const HK='sistemi_archivio';
+const hist=()=>{try{return JSON.parse(localStorage.getItem(HK))||[]}catch(e){return []}};
+const put=a=>{try{localStorage.setItem(HK,JSON.stringify(a));count();return true}catch(e){toast('Attenzione: questo browser non salva i dati','err');return false}};
+const count=()=>{const n=hist().length;$('hc').textContent=n?'('+n+')':''};
+const cfg=()=>({v:Object.fromEntries(CFG.map(k=>[k,$(k).value])),c:Object.fromEntries(CHK.map(k=>[k,$(k).checked]))});
+function keep(){
+  const a=hist(),i=a.findIndex(x=>x.id==sys.id);
+  const o={id:sys.id,nome:i<0?'Sistema del '+new Date(sys.id).toLocaleString('it-IT'):a[i].nome,mode:sys.mode,rows,...cfg(),n:sys.cols.length,cost:sys.cols.length*(+$('stake').value||0)};
+  if(i<0)a.unshift(o);else a[i]=o;put(a);
+}
+window.showSaved=()=>{
+  const a=hist();
+  $('hl').innerHTML=a.length?a.map(x=>`<div class="card"><input value="${esc(x.nome)}" data-ren="${x.id}" aria-label="Nome del sistema" style="width:100%">
+   <p class="mu">${x.rows.length} partite · ${x.n} colonne · ${eur(x.cost)} · ${x.mode=='full'?'integrale':'ridotto'}</p>
+   <details><summary>Vedi partite</summary>${x.rows.map((r,i)=>`<div class="mu">${i+1}. ${esc(r.name)} — <b>${esc(r.set)}</b> · quote 1/X/2/1X/12/X2: ${fixOdds({odds:r.odds}).odds.map(q=>q?(+q).toFixed(2):'-').join(' / ')}${r.res?' · esito '+esc(r.res):''}</div>`).join('')}</details>
+   <div class="row"><button class="go" data-open="${x.id}">Apri sistema e colonne</button><button data-rm="${x.id}">Elimina</button></div></div>`).join(''):'<div class="card mu">Nessun sistema salvato. Sviluppane uno nella pagina Sistemi: viene salvato qui da solo.</div>';
+};
+$('hl').addEventListener('change',e=>{const id=e.target.dataset.ren;if(!id)return;const a=hist();a.find(x=>x.id==id).nome=e.target.value;put(a)});
+$('hl').addEventListener('click',e=>{
+  const t=e.target,{open,rm}=t.dataset;
+  if(rm){if(t.dataset.ok){put(hist().filter(x=>x.id!=rm));showSaved()}else{t.dataset.ok=1;t.textContent='Tocca ancora per eliminare'}}
+  if(open){const x=hist().find(x=>x.id==open);rows=JSON.parse(JSON.stringify(x.rows)).map(fixOdds);CFG.forEach(k=>$(k).value=x.v[k]);CHK.forEach(k=>$(k).checked=x.c[k]);sys=null;renderRows();renderOut();openId=x.id;go('sistemi');gen(x.mode)}
+});
+$('bk').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(hist())],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='archivio_sistemi.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),3000)};
+$('rs').onchange=async e=>{try{const n=JSON.parse(await e.target.files[0].text());if(!Array.isArray(n)||!n.every(x=>x.id&&Array.isArray(x.rows)))throw 0;
+  const m=new Map([...hist(),...n].map(x=>[x.id,x]));put([...m.values()].sort((a,b)=>b.id-a.id));showSaved();$('hm').textContent='Copia ripristinata.'}catch(x){$('hm').textContent='File non valido: scegli archivio_sistemi.json.'}e.target.value=''};
+window.loadMatches=(A,tipo)=>{
+  rows=A.map((e,n)=>{
+    const o=['1','X','2'].map((s,k)=>({s,p:e.p[k]})).filter(x=>x.p>=.001).sort((a,b)=>b.p-a.p);
+    const r=newRow(e.h+' - '+e.a,o[0].s+(n<13?o[1].s:''));
+    r.odds=e.p.map((p,k)=>p<.001?0:+(tipo=='book'&&e.best&&e.best[k]?e.best[k]:1/p).toFixed(2));
+    /* doppie chance 1X, 12, X2: quota reale = 1/(somma probabilità); con le quote book è ricavata dalle migliori quote dei singoli esiti (i book qui non danno le doppie) */
+    const two=e.p[1]<.001,dq=(a,b)=>{if(two)return 0;const pp=e.p[a]+e.p[b];if(pp<.001)return 0;const bb=e.best||[];return +(tipo=='book'&&bb[a]&&bb[b]?1/(1/bb[a]+1/bb[b]):1/pp).toFixed(2)};
+    r.odds.push(dq(0,1),dq(0,2),dq(1,2));return r});
+  sys=null;openId=null;renderRows();renderOut();save();toast(rows.length+' partite caricate dagli eventi selezionati');
+};
+count();
+
+/* ===== Avvio ===== */
+if(!load(true))preset(0);
+})();</script>
+<script>
+const $=id=>document.getElementById(id);
+const KEYS=['5ec8f1ea73b400f706cdf55a419d6193','1293da8204511e4f752c7b4de055cc1e','8ab48fec948ce92583dc30192550da0a'];
+const DAYS=4;
+const st=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k)||'';localStorage.setItem(k,v)}catch(e){return ''}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pct=x=>(x*100).toFixed(1)+'%',q=x=>(1/x).toFixed(2);
+const fd=t=>new Date(t).toLocaleString('it-IT',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+const sc=e=>Math.max(e.p[0],e.p[2]);
+let rem={};try{rem=JSON.parse(st('rem')||'{}')}catch(e){}
+let ki=+st('ki')||0;if(ki>=KEYS.length||rem[ki]===0&&KEYS.some((_,i)=>rem[i]!==0))ki=Math.max(0,KEYS.findIndex((_,i)=>rem[i]!==0));
+let SP=[];
+
+function counter(){const v=rem[ki];$('cnt').textContent=`Chiave attiva ${ki+1}/${KEYS.length} · chiamate restanti: ${v===undefined?'n/d':v}`;
+ $('cnt2').textContent=KEYS.map((_,i)=>`Chiave ${i+1}: ${rem[i]===undefined?'n/d':rem[i]}`).join(' · ')+' · totale: '+KEYS.reduce((s,_,i)=>s+(rem[i]||0),0)}
+function nextKey(){ki=(ki+1)%KEYS.length;st('ki',ki)}
+async function api(path){
+ for(let t=0;t<KEYS.length;t++){
+  const r=await fetch(`https://api.the-odds-api.com/v4/${path}${path.includes('?')?'&':'?'}apiKey=${KEYS[ki]}`);
+  const x=r.headers.get('x-requests-remaining');
+  if(x!==null){rem[ki]=Math.round(+x);st('rem',JSON.stringify(rem))}
+  if(r.status==401||r.status==429){rem[ki]=0;st('rem',JSON.stringify(rem));nextKey();counter();continue}
+  if(!r.ok)throw new Error('the-odds-api errore '+r.status);
+  const j=await r.json();if(x!==null&&+x<=0)nextKey();counter();return j}
+ throw new Error('Tutte e 3 le chiavi hanno esaurito le chiamate.')}
+
+async function loadSports(){try{SP=(await api('sports/')).filter(s=>s.active&&!s.has_outrights).sort((a,b)=>(a.group+a.title).localeCompare(b.group+b.title));fill()}
+ catch(e){$('o').innerHTML='<div class="err">'+esc(e.message)+'</div>'}}
+function fill(){const f=$('flt').value.toLowerCase(),c=$('sp').value;
+ $('sp').innerHTML=SP.filter(s=>(s.group+' '+s.title).toLowerCase().includes(f)).map(s=>`<option value="${esc(s.key)}">${esc(s.group)} - ${esc(s.title)}</option>`).join('');if(c)$('sp').value=c}
+
+function parseOdds(ev){return ev.map(e=>{const s=[0,0,0],bp=[0,0,0];let n=0;
+ for(const b of e.bookmakers||[]){const mk=(b.markets||[]).find(m=>m.key=='h2h');if(!mk)continue;
+  const r=[0,0,0];let ok=0;for(const x of mk.outcomes){const i=x.name==e.home_team?0:x.name==e.away_team?2:x.name=='Draw'?1:-1;if(i>=0){r[i]=1/x.price;bp[i]=Math.max(bp[i],x.price);ok++}}
+  const t=r[0]+r[1]+r[2];if(ok>=2&&t>0){r.forEach((v,i)=>s[i]+=v/t);n++}}
+ return n?{id:e.id,h:e.home_team,a:e.away_team,t:e.commence_time,n,best:bp,p:s.map(v=>v/n)}:null}).filter(Boolean)}
+
+function card(e,o){o=o||{};const p=e.p,two=p[1]<.001,bp=e.best||[0,0,0],m=Math.max(p[0],p[2]);
+ const main=(l,x,i)=>{if(i==1&&two)return `<div class="bx k${i} off"><b>${l}</b><span>-</span></div>`;const ed=bp[i]?(bp[i]*x-1)*100:0;
+  return `<div class="bx k${i} ${x==m&&i!=1?'top':''}"><b>${l}</b><span>${pct(x)}</span><i>q ${q(x)}</i>${bp[i]?`<i class="${ed>0?'good':''}">book ${bp[i].toFixed(2)}${ed>0?' +'+ed.toFixed(1)+'%':''}</i>`:''}</div>`};
+ const dc=(l,x)=>two?`<div class="bx dc off"><b>${l}</b><span>-</span></div>`:`<div class="bx dc"><b>${l}</b><span>${pct(x)}</span><i>q ${q(x)}</i></div>`;
+ return `<div class="m${o.star?' star':''}"><div class="mh"><div><b class="tm">${o.star?'★ ':''}${esc(e.h)} - ${esc(e.a)}</b><div class="mu">${fd(e.t)}${e.sport?' · '+esc(e.sport):''}${e.n?' · '+e.n+' book':''}</div></div>${o.del?`<button class="x" onclick="del('${esc(e.id)}')">✕</button>`:''}</div><div class="g">${main('1',p[0],0)}${main('X',p[1],1)}${main('2',p[2],2)}${dc('1X',p[0]+p[1])}${dc('X2',p[1]+p[2])}${dc('12',p[0]+p[2])}</div>${o.add?`<button class="add" data-id="${esc(e.id)}"${o.in?' disabled':''}>${o.in?'✓ Negli eventi selezionati':'+ Porta in Eventi selezionati'}</button>`:''}</div>`}
+
+const CACHE={};
+async function fetchAll(s){const c=CACHE[s];if(c&&Date.now()-c.t<6e5)return [c.L,true];
+ const raw=await api(`sports/${s}/odds/?regions=eu&markets=h2h&oddsFormat=decimal`);
+ const L=parseOdds(raw).filter(e=>Date.parse(e.t)>=Date.now()).sort((a,b)=>a.t>b.t?1:-1);CACHE[s]={t:Date.now(),L};return [L,false]}
+let LAST=null;
+function paint(){if(!LAST)return;const{W,head}=LAST,have=new Set(getArch().map(x=>x.id)),ids=[...W].sort((a,b)=>sc(b)-sc(a)).slice(0,2).map(e=>e.id),tutte=W.every(e=>have.has(e.id));
+ $('o').innerHTML=`<div class="mu">${head}<br>★ In evidenza le 2 partite con la percentuale più alta su 1 o 2.</div><div class="card"><div class="row"><button class="go" id="addAll"${tutte?' disabled':''}>${tutte?'✓ Tutte negli Eventi selezionati':'Porta tutte in Eventi selezionati ('+W.length+')'}</button><button onclick="go('archivio')">Apri Eventi selezionati</button></div></div>`+W.map(e=>card(e,{star:ids.includes(e.id),add:1,in:have.has(e.id)})).join('')}
+function porta(list){const A=getArch();for(const e of list){const o={id:e.id,sport:LAST.title,h:e.h,a:e.a,t:e.t,n:e.n,p:e.p,best:e.best,saved:Date.now()};const i=A.findIndex(x=>x.id==e.id);if(i>=0)A[i]=o;else A.push(o)}
+ st('arch',JSON.stringify(A));upd();paint()}
+$('o').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b||!LAST)return;
+ if(b.id=='addAll')porta(LAST.W);else if(b.dataset.id)porta(LAST.W.filter(e=>e.id==b.dataset.id))});
+async function quote(all){
+ LAST=null;
+ const s=$('sp').value;if(!s){$('o').innerHTML='<div class="err">Seleziona uno sport.</div>';return}
+ const title=$('sp').selectedOptions[0].textContent;$('o').innerHTML='<div class="mu">Carico quote reali...</div>';
+ try{
+  const [L,cached]=await fetchAll(s),nota=cached?' · dati già scaricati da meno di 10 minuti, nessuna chiamata usata':'';
+  if(!L.length){$('o').innerHTML='<div class="err">Nessuna partita con quote disponibile per questo campionato.</div>';return}
+  let W=L,head=`Tutte le quote: ${L.length} partite${nota}`;
+  if(!all){const d0=new Date(L[0].t);d0.setHours(0,0,0,0);const lim=new Date(d0.getTime());lim.setDate(lim.getDate()+DAYS);
+   W=L.filter(e=>Date.parse(e.t)<lim.getTime());
+   const f=d=>d.toLocaleDateString('it-IT',{day:'2-digit',month:'2-digit'}),fine=new Date(lim.getTime());fine.setDate(fine.getDate()-1);
+   head=`Primi ${DAYS} giorni dalla prima partita in lista: dal ${f(d0)} al ${f(fine)} · ${W.length} partite${nota}`}
+  LAST={W,title,head};paint()
+ }catch(e){$('o').innerHTML='<div class="err">'+esc(e.message)+'</div>'}}
+
+function getArch(){try{return JSON.parse(st('arch')||'[]')}catch(e){return []}}
+function upd(){const n=getArch().length;$('ac').textContent=n?'('+n+')':''}
+function showArch(){const A=getArch().sort((a,b)=>sc(b)-sc(a));
+ $('al').innerHTML=A.length?A.map(e=>card(e,{del:1})).join(''):'<div class="card mu">Nessun evento selezionato. Carica uno sport dalla Pagina Quote e porta qui le partite che vuoi.</div>'}
+function del(id){st('arch',JSON.stringify(getArch().filter(x=>x.id!=id)));upd();showArch()}
+function go(h){location.hash=h;route()}
+function route(){const h=location.hash.slice(1),show=(i,v)=>$(i).style.display=v?'block':'none';
+ show('pq',!h);show('pg',h=='guida');show('pa',h=='archivio');show('vS',h=='sistemi');show('vH',h=='salvati');document.querySelector('.card.cnt').style.display=h&&h!='archivio'?'none':'block';
+ [['nq',''],['na','archivio'],['ns','sistemi'],['nh','salvati']].forEach(([i,n])=>$(i).className=h==n?'on':'');
+ if(!h)paint();if(h=='archivio')showArch();if(h=='salvati')window.showSaved();window.scrollTo(0,0)}
+window.onhashchange=route;
+
+/* ---- Esportazione ---- */
+function rowsData(){const A=getArch().sort((a,b)=>sc(b)-sc(a)),f=x=>(x*100).toFixed(1);
+ const H=['Data','Campionato','Partita','Segno','1 %','X %','2 %','Quota reale 1','Quota reale X','Quota reale 2','1X %','X2 %','12 %','Book 1','Book X','Book 2'];
+ return [H,...A.map(e=>{const p=e.p,two=p[1]<.001,b=e.best||[];
+  return [fd(e.t),e.sport||'',e.h+' - '+e.a,p[0]>=p[2]?'1':'2',f(p[0]),two?'':f(p[1]),f(p[2]),q(p[0]),two?'':q(p[1]),q(p[2]),two?'':f(p[0]+p[1]),two?'':f(p[1]+p[2]),two?'':f(p[0]+p[2]),b[0]?b[0].toFixed(2):'',two||!b[1]?'':b[1].toFixed(2),b[2]?b[2].toFixed(2):'']})]}
+function dl(name,blob){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000)}
+function lib(url){return new Promise((ok,ko)=>{const s=document.createElement('script');s.src=url;s.onload=ok;s.onerror=()=>ko(new Error('Impossibile caricare la libreria: controlla la connessione.'));document.head.appendChild(s)})}
+async function exp(fmt){const R=rowsData(),m=$('em');
+ if(R.length<2){m.textContent='Nessun evento selezionato: niente da esportare.';return}
+ m.textContent='Preparo il file...';
+ try{
+  if(fmt=='json')dl('eventi_selezionati.json',new Blob([JSON.stringify(getArch(),null,2)],{type:'application/json'}));
+  else if(fmt=='txt'){const t='EVENTI SELEZIONATI\n\n'+R.slice(1).map(r=>`${r[0]} | ${r[1]}\n${r[2]} -> segno ${r[3]}\n1: ${r[4]}% (q ${r[7]}, book ${r[13]||'-'})`+(r[5]?`  X: ${r[5]}% (q ${r[8]}, book ${r[14]||'-'})`:'')+`  2: ${r[6]}% (q ${r[9]}, book ${r[15]||'-'})`+(r[10]?`\n1X: ${r[10]}%  X2: ${r[11]}%  12: ${r[12]}%`:'')).join('\n\n');
+   dl('eventi_selezionati.txt',new Blob([t],{type:'text/plain;charset=utf-8'}))}
+  else if(fmt=='xlsx'){if(!window.XLSX)await lib('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js');
+   const ws=XLSX.utils.aoa_to_sheet(R),wb=XLSX.utils.book_new();ws['!cols']=R[0].map((_,i)=>({wch:i==2?32:i==1?22:11}));XLSX.utils.book_append_sheet(wb,ws,'Eventi selezionati');
+   const out=XLSX.write(wb,{bookType:'xlsx',type:'array'});dl('eventi_selezionati.xlsx',new Blob([out],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}))}
+  else if(fmt=='pdf'){if(!window.jspdf)await lib('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+   if(!(window.jspdf.jsPDF.API&&window.jspdf.jsPDF.API.autoTable))await lib('https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js');
+   const d=new window.jspdf.jsPDF({orientation:'landscape'}),c=(a,b)=>a?a+'% (q '+b+')':'-',v=a=>a?a+'%':'-';
+   d.setFontSize(13);d.text('Eventi selezionati',14,12);
+   d.autoTable({startY:16,styles:{fontSize:8},headStyles:{fillColor:[24,32,47]},head:[['Data','Campionato','Partita','1','X','2','1X','X2','12']],
+    body:R.slice(1).map(r=>[r[0],r[1],r[2],c(r[4],r[7]),c(r[5],r[8]),c(r[6],r[9]),v(r[10]),v(r[11]),v(r[12])])});
+   d.save('eventi_selezionati.pdf')}
+  m.textContent='File creato: lo trovi nei Download.'
+ }catch(e){m.textContent='Errore: '+e.message}}
+
+function toSys(){const A=getArch().sort((a,b)=>sc(b)-sc(a));
+ if(!A.length){$('em').textContent='Nessun evento selezionato: prima scegli le partite dalla Pagina Quote.';window.scrollTo(0,0);return}
+ window.loadMatches(A,$('tq').value);go('sistemi')}
+
+upd();counter();route();loadSports();</script></body></html>
